@@ -2,45 +2,31 @@
   "class_design": {
     "class_diagram": [
       "@startuml",
-      "package \"\" {",
-      "class \"GetDebugMessage\" as __GetDebugMessage {",
-      "  run()",
-      "}",
-      "}",
       "@enduml"
     ],
+    "files": {}
+  },
+  "method_design": {
     "files": {
-      "SRC/get_test_debug_mock_messages.py": [
+      "SRC/provide_temporary_test_values.py": [
         {
-          "class_id": "GetDebugMessage::SRC/get_test_debug_mock_messages.py",
-          "class_name": "GetDebugMessage",
-          "class_detailed_design": {
-            "class_name": "GetDebugMessage",
-            "class_description": "デバッグ用メッセージを提供する。",
-            "field_details": [],
-            "method_details": [
-              {
-                "id": "GetDebugMessage.run",
-                "name": "run()",
-                "access_modifier": null,
-                "other_modifiers": [],
-                "params": [],
-                "returns": null,
-                "return_type": "str",
-                "overview": "固定されたデバッグ用メッセージを返す。",
-                "description": "固定されたデバッグ用メッセージを返す。\n\n1. [応答] 固定されたデバッグ用メッセージを返す。",
-                "exceptions": {},
-                "dependencies": [],
-                "api_path": null
-              }
-            ]
+          "method_id": "GetTestTemporaryString()::SRC/provide_temporary_test_values.py",
+          "method_name": "GetTestTemporaryString",
+          "method_detail": {
+            "description": "テスト用の一時文字列を返却する。\n\n1. [応答] テスト用の固定文字列を返却する。",
+            "access_modifier": null,
+            "other_modifiers": [],
+            "params": [],
+            "return_type": "str",
+            "returns": null,
+            "exceptions": {},
+            "api_path": null,
+            "params_example": "",
+            "return_example": ""
           }
         }
       ]
     }
-  },
-  "method_design": {
-    "files": {}
   },
   "interface_design": {
     "endpoints": []
@@ -49,7 +35,7 @@
     "summaries": {},
     "folder_structure": [
       "SRC/",
-      "└── get_test_debug_mock_messages.py"
+      "└── provide_temporary_test_values.py"
     ]
   }
 }
