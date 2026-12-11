@@ -1,0 +1,16 @@
+{
+ "language": "python",
+ "framework": null,
+ "ui_framework": null,
+ "package_manager": "pip",
+ "manifest_file": "requirements.txt",
+ "install_command": "pip install -r requirements.txt",
+ "run_command": null,
+ "test_command": "pytest",
+ "build_command": null,
+ "ports": [],
+ "source_refs": [
+  "basic:architecture_design/technology_stack",
+  "basic:system_configuration"
+ ]
+}

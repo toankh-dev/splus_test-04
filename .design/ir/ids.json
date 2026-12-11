@@ -1,0 +1,6 @@
+{
+ "class:SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing": "CLS-001",
+ "method:CLS-001:run()": "CLS-001.MTH-01",
+ "class:SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing": "CLS-002",
+ "method:CLS-002:run()": "CLS-002.MTH-01"
+}

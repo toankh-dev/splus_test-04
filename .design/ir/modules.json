@@ -1,0 +1,67 @@
+{
+ "classes": [
+  {
+   "id": "CLS-001",
+   "source_refs": [
+    "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing"
+   ],
+   "name": "ExecuteTestTemporaryProcessing",
+   "file": "SRC/execute_temporary_processing.py",
+   "description": "ExecuteTestTemporaryProcessing",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-001.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing.ExecuteTestTemporaryProcessing.run"
+     ],
+     "name": "ExecuteTestTemporaryProcessing.run",
+     "qualified_name": "ExecuteTestTemporaryProcessing.ExecuteTestTemporaryProcessing.run",
+     "params": [],
+     "return_type": "str",
+     "description": "テスト用一時処理を実行する。\n\n1. [応答] テスト用一時処理の結果を固定文字列で返す。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::ExecuteTestTemporaryProcessing"
+  },
+  {
+   "id": "CLS-002",
+   "source_refs": [
+    "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing"
+   ],
+   "name": "ExecuteDebugTemporaryProcessing",
+   "file": "SRC/execute_temporary_processing.py",
+   "description": "ExecuteDebugTemporaryProcessing",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-002.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing.ExecuteDebugTemporaryProcessing.run"
+     ],
+     "name": "ExecuteDebugTemporaryProcessing.run",
+     "qualified_name": "ExecuteDebugTemporaryProcessing.ExecuteDebugTemporaryProcessing.run",
+     "params": [],
+     "return_type": "str",
+     "description": "デバッグ用一時処理を実行する。\n\n1. [応答] デバッグ用一時処理の結果を固定文字列で返す。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::ExecuteDebugTemporaryProcessing"
+  }
+ ],
+ "functions": [],
+ "edges": [],
+ "unresolved": false
+}
