@@ -1,6 +1,5 @@
-"""support_test_debugging: 設計書(設計IR)から作られたスタブ。メソッドの本体は実装されていません。"""
+"""テスト・デバッグ用の固定された一時結果を提供する。"""
 from __future__ import annotations
-
 
 
 # design-id: FNC-001
