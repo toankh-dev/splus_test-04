@@ -8,12 +8,44 @@
   },
   "method_design": {
     "files": {
-      "SRC/provide_temporary_test_values.py": [
+      "SRC/support_test_debugging.py": [
         {
-          "method_id": "GetTestTemporaryString()::SRC/provide_temporary_test_values.py",
-          "method_name": "GetTestTemporaryString",
+          "method_id": "GetTestingTemporaryResult()::SRC/support_test_debugging.py",
+          "method_name": "GetTestingTemporaryResult",
           "method_detail": {
-            "description": "テスト用の一時文字列を返却する。\n\n1. [応答] テスト用の固定文字列を返却する。",
+            "description": "テスト用の固定された一時結果を返す。\n\n1. [応答] テスト用の固定値を返す。",
+            "access_modifier": null,
+            "other_modifiers": [],
+            "params": [],
+            "return_type": "str",
+            "returns": null,
+            "exceptions": {},
+            "api_path": null,
+            "params_example": "",
+            "return_example": ""
+          }
+        },
+        {
+          "method_id": "GetDebuggingTemporaryResult()::SRC/support_test_debugging.py",
+          "method_name": "GetDebuggingTemporaryResult",
+          "method_detail": {
+            "description": "デバッグ用の固定された一時結果を返す。\n\n1. [応答] デバッグ用の固定値を返す。",
+            "access_modifier": null,
+            "other_modifiers": [],
+            "params": [],
+            "return_type": "str",
+            "returns": null,
+            "exceptions": {},
+            "api_path": null,
+            "params_example": "",
+            "return_example": ""
+          }
+        },
+        {
+          "method_id": "GetMockTestingTemporaryResult()::SRC/support_test_debugging.py",
+          "method_name": "GetMockTestingTemporaryResult",
+          "method_detail": {
+            "description": "モックテスト用の固定された一時結果を返す。\n\n1. [応答] モックテスト用の固定値を返す。",
             "access_modifier": null,
             "other_modifiers": [],
             "params": [],
@@ -35,7 +67,7 @@
     "summaries": {},
     "folder_structure": [
       "SRC/",
-      "└── provide_temporary_test_values.py"
+      "└── support_test_debugging.py"
     ]
   }
 }
