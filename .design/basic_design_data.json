@@ -5,105 +5,101 @@
       "reason": [
         {
           "category": "機能要件に基づく理由",
-          "reason": "要求される機能は3つのPythonモジュール内のクラスとrunメソッドの提供だけであり、単一コードベースで完結するモノリシック構成が適している。"
+          "reason": "要件は3つの独立したPythonクラスを提供するだけであり、単一のソースディレクトリ内に配置するモノリシック構成が機能規模に適している。"
         },
         {
           "category": "非機能要件に基づく理由",
-          "reason": "外部インターフェース、ユーザーインターフェース、通信、データ永続化が不要であるため、分散構成による追加の複雑性を避けられる。"
+          "reason": "外部通信、データベース、ユーザーインターフェース、並列処理を必要としないため、分散構成や複数サービスによる複雑性は不要である。"
         },
         {
           "category": "運用と保守の観点",
-          "reason": "小規模なローカル実行用コードとして、SRCディレクトリ直下の3ファイルだけを管理することで、構成を明確かつ容易に保守できる。"
+          "reason": "3つの独立したモジュールだけで構成することで、ファイル構成、依存関係、テスト対象を最小限に保ち、保守と検証を容易にできる。"
         }
       ],
       "scope": [
         {
-          "approach": "単一のPythonコードベースとして、SRC/temp_module.py、SRC/temp_module2.py、SRC/temp_module3.pyを配置する。各モジュールは対応するクラスとrunメソッドだけを定義し、モジュール間の依存関係は設けない。",
-          "purpose": "指定された3つのクラスを最小構成で提供し、ローカル実行時に予測可能な文字列結果を返す。"
-        },
-        {
-          "approach": "アプリケーション全体を単一のコードコンポーネントとして扱い、外部サービス、データベース、通信層、UI層を導入しない。",
-          "purpose": "不要な構成要素を排除し、要求されたテスト用・デバッグ用・モックテスト用の機能だけを簡潔に実現する。"
+          "approach": "SRC/ディレクトリを唯一のソース領域とし、temp_module.py、temp_module2.py、temp_module3.pyをそれぞれ独立したPythonモジュールとして配置する。各モジュールは指定されたクラスを1つだけ定義し、他のモジュールや外部パッケージには依存しない。",
+          "purpose": "小規模なテスト用・デバッグ用・モックテスト用クラスを、最小限の構成で明確に提供する。"
         }
       ]
     },
     "layer_structure": [
       {
-        "name": "アプリケーション層",
-        "role": "SRCディレクトリ直下の3つのPythonモジュールを管理し、TempModule、TempModule2、TempModule3の各クラスとrunメソッドを提供する。各runメソッドは指定された固定文字列を返す。",
-        "trait": "単一層の最小構成であり、各ファイルに対応するクラスとrunメソッドのみを定義する。インポート、コメント、docstring、外部依存関係、永続化、通信処理、追加コードは持たない。"
+        "name": "アプリケーションモジュール層",
+        "role": "システムの全機能を担う単一の層であり、3つの独立したPythonファイルにそれぞれTempModule、TempModule2、TempModule3を定義する。各クラスのrun(self)メソッドは要求された固定文字列を返却する。",
+        "trait": "SRC/配下に限定された単純なモノリシック構造である。各モジュールはクラスを1つだけ含み、import、コメント、docstring、その他のコードを持たない。モジュール間依存および外部依存は存在しない。"
       }
     ],
     "technology_stack": {
       "selection_criteria": [
         {
-          "performance_requirement": "処理は固定文字列を返すだけであり、低い処理負荷と即時応答を満たせること。不要なランタイムやフレームワークを追加しないこと。",
-          "availability": "外部サービスや通信に依存せず、Python実行環境と対象ファイルが存在するローカル環境で実行できること。",
-          "scalability": "大規模な負荷分散は不要であるため、3モジュールを単一コードベースで容易に維持・拡張できる最小限の構成であること。",
-          "security": "外部入力、ネットワーク通信、認証情報、永続データを扱わず、外部パッケージによる依存リスクを発生させないこと。",
-          "operations_maintenance": "SRCディレクトリ直下の固定されたフォルダ構成を維持し、各モジュールの責務と返却値を明確にできること。",
-          "development_efficiency": "対象言語であるPythonのみを使用し、標準ライブラリや外部パッケージを含めた追加依存なしで実装・検証できること。"
+          "performance_requirement": "各run(self)メソッドは固定文字列を即時に返却するだけであり、低い実行オーバーヘッドと単純な実装を優先する。実行時間やスループットの個別目標は要求されていない。",
+          "availability": "外部サービスや永続データを利用しないため、外部障害の影響を受けない構成とし、ファイルが正しく配置されていることを可用性の前提とする。",
+          "scalability": "対象は3つの独立したクラスで固定されており、実行時の水平・垂直スケーリングは不要である。将来のクラス追加時にもモジュール単位で拡張できることを基準とする。",
+          "security": "外部入力、ネットワーク通信、認証情報、機密データを扱わないため、外部依存を導入せず攻撃対象領域を最小化することを基準とする。",
+          "operations_maintenance": "標準的なPythonファイルとして配置・検査でき、依存関係や実行基盤を増やさず、ファイル内容と返却値を容易に確認できることを基準とする。",
+          "development_efficiency": "Pythonの基本構文だけで実装し、フレームワーク、標準ライブラリ、外部パッケージ、ビルド設定を不要とすることで、作成とレビューを迅速化する。"
         }
       ],
       "recommended_stack": [
         {
-          "layer": "アプリケーション層",
+          "layer": "アプリケーションモジュール層",
           "technology": "Python",
-          "technology_reason": "要求された対象言語であり、クラスとrunメソッドによる3つの小規模モジュールを簡潔に実装できる。実装対象は固定文字列の返却だけであるため、追加フレームワークは不要である。",
+          "technology_reason": "対象システムの指定言語であり、クラスとインスタンスメソッドを最小限の構文で実装できる。temp_module.py、temp_module2.py、temp_module3.pyの実装に使用する。",
           "supporting_technology": "なし",
-          "supporting_technology_reason": "標準ライブラリ、外部パッケージ、Webフレームワーク、テストフレームワークなどは要求されておらず、依存関係を追加しない。"
+          "supporting_technology_reason": "要件で標準ライブラリおよび外部パッケージの使用が禁止されているため、追加の支援技術は導入しない。"
         },
         {
-          "layer": "ソースファイル構成",
-          "technology": "Pythonファイル（.py）",
-          "technology_reason": "指定されたフォルダ構成に従い、SRC/temp_module.py、SRC/temp_module2.py、SRC/temp_module3.pyの3ファイルで機能を明確に分離できる。",
-          "supporting_technology": "ローカルファイルシステム",
-          "supporting_technology_reason": "外部インターフェースやデータ永続化は不要であり、ソースコードを配置・実行するための基盤としてのみ使用する。"
+          "layer": "ソースコード配置",
+          "technology": "SRC/ディレクトリ",
+          "technology_reason": "初期規約で定められた唯一のソース配置場所であり、3つの独立したPythonモジュールを明確に管理できる。",
+          "supporting_technology": "なし",
+          "supporting_technology_reason": "データベース、Webサーバー、ビルドツール、パッケージ管理ツールは要件に含まれず、構成を増やす必要がない。"
         }
       ]
     },
     "non_functional_requirements": [
       {
         "category": "性能・スケーラビリティ",
-        "objective": "各runメソッドが不要な処理を行わず、呼び出し時に指定された固定文字列を即時に返すこと。",
+        "objective": "各run(self)メソッドが不要な処理を行わず、要求された固定文字列を速やかに返却する。",
         "priority": "High",
-        "implementation_policy": "各クラスのrunメソッドは固定文字列のreturnだけを実行し、ループ、I/O、通信、データベースアクセス、追加ライブラリの読み込みを行わない。大規模スケーリング機構は導入しない。",
-        "measurement": "TempModule.run()が「temp for testing」、TempModule2.run()が「temp for debugging」、TempModule3.run()が「temp for mock test」を返すこと、および実行時に外部I/Oが発生しないことを確認する。"
+        "implementation_policy": "各クラスのrun(self)メソッドは固定文字列のreturnだけを実行し、ループ、I/O、ネットワークアクセス、外部ライブラリ呼び出しを実装しない。スケーリング機構は導入しない。",
+        "measurement": "各run(self)の返却値がそれぞれtemp for testing、temp for debugging、temp for mock testと一致すること、および不要な依存やI/Oが存在しないことをコード検査で確認する。"
       },
       {
         "category": "可用性・信頼性",
-        "objective": "外部サービスに依存せず、対象のPython実行環境で3モジュールを安定して読み込み、指定された結果を返せること。",
+        "objective": "外部障害に依存せず、3つのモジュールを安定して読み込める状態を維持する。",
         "priority": "High",
-        "implementation_policy": "単一のローカルコードベースとし、ネットワーク、データベース、外部API、設定ファイルへの依存を設けない。各モジュールの実装を独立させ、不要な共有状態を持たせない。",
-        "measurement": "クリーンなPython実行環境で3ファイルを個別に読み込み、各クラスのrunメソッドを呼び出して期待値が得られることを確認する。"
+        "implementation_policy": "外部サービス、データベース、ファイルI/O、ネットワーク通信、モジュール間依存を使用しない。各ファイルを独立させ、要求されたクラスとメソッドだけを定義する。",
+        "measurement": "各モジュールの読み込みおよびクラス生成後のrun(self)呼び出しが例外なく完了することを確認し、依存関係がないことを静的に検査する。"
       },
       {
         "category": "保守性・運用性",
-        "objective": "小規模なソースコードを明確な責務と固定された配置で維持できること。",
+        "objective": "小規模な構成を維持し、各モジュールの責務と返却値を容易に把握できるようにする。",
         "priority": "High",
-        "implementation_policy": "SRCディレクトリ直下に3ファイルだけを配置し、各ファイルには対応するクラスとrunメソッドだけを定義する。要求に従い、コメント、docstring、インポート、その他のコードを追加しない。",
-        "measurement": "フォルダ構成が指定どおりであること、各ファイルに対応するクラスが1つ存在すること、不要な依存関係や追加コードがないことを静的に確認する。"
+        "implementation_policy": "SRC/直下に3ファイルのみを配置し、各ファイルは対応するクラスを1つだけ定義する。コメント、docstring、その他のコードを追加せず、モジュール間の依存関係も作らない。",
+        "measurement": "フォルダ構成、ファイル数、各ファイルのクラス数、importの有無、コメント・docstringの有無をレビューまたは静的検査で確認する。"
       },
       {
         "category": "移植性",
-        "objective": "Pythonが実行可能なローカル環境へ容易に配置・移行できること。",
+        "objective": "Python実行環境があれば、追加のランタイムサービスなしで各モジュールを利用できるようにする。",
         "priority": "High",
-        "implementation_policy": "Pythonのみを使用し、標準ライブラリおよび外部パッケージへの依存を持たせない。OS固有のAPI、環境変数、絶対パス、外部サービスを使用しない。",
-        "measurement": "依存パッケージをインストールしていない対応Python環境で、SRC内の各モジュールを実行・検証できることを確認する。"
+        "implementation_policy": "Pythonの基本構文のみを使用し、標準ライブラリおよび外部パッケージを使用しない。OS固有API、環境変数、特定のファイルシステム機能にも依存しない。",
+        "measurement": "依存パッケージが存在しないことを確認し、対応するPython実行環境で3モジュールの読み込みとrun(self)の実行結果を検証する。"
       },
       {
         "category": "セキュリティ",
-        "objective": "外部入力や機密情報を扱わず、依存関係に起因する攻撃面を最小化すること。",
+        "objective": "入力値、機密情報、外部通信を扱わず、コードの攻撃対象領域を最小化する。",
         "priority": "Medium",
-        "implementation_policy": "入力受付、ネットワーク通信、ファイル読み書き、認証情報、動的コード実行、外部パッケージを使用しない。runメソッドは固定文字列だけを返す。",
-        "measurement": "ソースコードに通信処理、外部入力処理、動的実行、秘密情報、外部依存関係が存在しないことを確認する。"
+        "implementation_policy": "ユーザー入力、動的コード実行、外部コマンド実行、ネットワークアクセス、認証情報、永続化を実装しない。固定文字列のみを返却する。",
+        "measurement": "ソースコードに外部入力処理、ネットワーク・プロセス実行、機密情報、動的インポートが存在しないことを静的レビューで確認する。"
       },
       {
         "category": "法令・規制遵守",
-        "objective": "個人情報や規制対象データを扱わず、要求された範囲内の最小限のソースコードとして提供すること。",
+        "objective": "法令・規制上のリスクを発生させず、要件で指定された最小限のソースコードのみを提供する。",
         "priority": "Low",
-        "implementation_policy": "データベース、ログ保存、外部送信、個人情報処理を実装しない。ソースコードは指定された3モジュールと要求されたクラスおよびメソッドに限定する。",
-        "measurement": "個人情報、機密データ、外部送信処理、永続化処理が存在しないこと、および指定外のコードやファイルを追加していないことを確認する。"
+        "implementation_policy": "個人情報、決済情報、医療情報、ログデータなどの規制対象データを収集・処理・保存しない。外部ライセンス付きライブラリも導入しない。",
+        "measurement": "データ保存処理、外部サービス連携、第三者ライブラリ依存が存在しないこと、および成果物が指定された3ファイル構成に一致することを確認する。"
       }
     ]
   },
@@ -111,22 +107,21 @@
     "diagram": [
       "@startuml",
       "left to right direction",
-      "skinparam backgroundColor white",
       "skinparam componentStyle rectangle",
       "skinparam shadowing false",
       "skinparam defaultFontName Arial",
       "",
-      "rectangle \"Source Modules\\n(INTERNAL)\" as SourceModules #D6EAF8",
+      "rectangle \"Source Modules\" as source_modules #D9EAF7",
       "",
       "@enduml"
     ],
     "components": {
       "Source Modules": {
         "component_name": "Source Modules",
-        "role": "SRCディレクトリ直下に配置され、TempModule、TempModule2、TempModule3の各クラスとrunメソッドを提供する単一のソースコードコンポーネントです。",
-        "software_specification": "Pythonを使用し、標準ライブラリ、外部パッケージ、フレームワーク、インポート、コメント、docstringは使用しません。",
-        "relationship": "他のコンポーネントとの通信やデータ連携はなく、各Pythonモジュールが独立してローカル実行環境から利用されます。",
-        "notes": "SRC/temp_module.pyはTempModule.runで「temp for testing」を返し、SRC/temp_module2.pyはTempModule2.runで「temp for debugging」を返し、SRC/temp_module3.pyはTempModule3.runで「temp for mock test」を返します。指定されたクラスとrunメソッド以外のコードは定義しません。"
+        "role": "SRCディレクトリ内の3つの独立したPythonモジュールを含み、それぞれが指定された単一クラスとrunメソッドを提供する。",
+        "software_specification": "Python、外部パッケージおよび標準ライブラリ不使用、temp_module.pyはTempModule、temp_module2.pyはTempModule2、temp_module3.pyはTempModule3を定義する。",
+        "relationship": "他の内部コンポーネント、外部コンポーネント、標準ライブラリおよび外部パッケージに依存せず、各モジュールは独立して固定文字列を返す。",
+        "notes": "SRC/temp_module.pyのTempModule.runは「temp for testing」、SRC/temp_module2.pyのTempModule2.runは「temp for debugging」、SRC/temp_module3.pyのTempModule3.runは「temp for mock test」を返す。各ファイルには指定されたクラスとrunメソッド以外のコード、インポート、コメント、ドキュメント文字列を含めない。"
       }
     }
   },
@@ -137,37 +132,37 @@
     },
     "main_usecases": [
       {
-        "name": "テスト用一時文字列を取得する",
+        "name": "テスト用一時処理を実行する",
         "references": [
-          "テスト実行時に、一時的なテスト用文字列「temp for testing」を取得する。"
+          "呼び出し元がテスト用の一時処理を実行し、所定のテスト識別メッセージを取得する。"
         ],
-        "description": "利用者またはテスト処理がテスト用の一時値の取得を要求する。システムは「temp for testing」を返却する。"
+        "description": "呼び出し元がテスト用一時処理の実行を要求する。システムは処理を実行し、「temp for testing」を結果として返す。"
       },
       {
-        "name": "デバッグ用一時文字列を取得する",
+        "name": "デバッグ用一時処理を実行する",
         "references": [
-          "デバッグ実行時に、一時的なデバッグ用文字列「temp for debugging」を取得する。"
+          "呼び出し元がデバッグ用の一時処理を実行し、所定のデバッグ識別メッセージを取得する。"
         ],
-        "description": "利用者またはデバッグ処理がデバッグ用の一時値の取得を要求する。システムは「temp for debugging」を返却する。"
+        "description": "呼び出し元がデバッグ用一時処理の実行を要求する。システムは処理を実行し、「temp for debugging」を結果として返す。"
       },
       {
-        "name": "モックテスト用一時文字列を取得する",
+        "name": "モックテスト用一時処理を実行する",
         "references": [
-          "モックテスト実行時に、一時的なモックテスト用文字列「temp for mock test」を取得する。"
+          "呼び出し元がモックテスト用の一時処理を実行し、所定のモックテスト識別メッセージを取得する。"
         ],
-        "description": "利用者またはモックテスト処理がモックテスト用の一時値の取得を要求する。システムは「temp for mock test」を返却する。"
+        "description": "呼び出し元がモックテスト用一時処理の実行を要求する。システムは処理を実行し、「temp for mock test」を結果として返す。"
       }
     ],
     "sub_usecases": [],
     "relations": [],
     "sub_systems": [
       {
-        "name": "テスト支援用一時値提供",
-        "description": "テスト、デバッグ、モックテストで利用する固定の一時文字列を提供する機能群。",
+        "name": "一時処理実行",
+        "description": "呼び出し元から要求されたテスト、デバッグ、モックテスト用の一時処理を実行し、それぞれに対応する識別メッセージを返す機能領域。",
         "usecases": [
-          "テスト用一時文字列を取得する",
-          "デバッグ用一時文字列を取得する",
-          "モックテスト用一時文字列を取得する"
+          "テスト用一時処理を実行する",
+          "デバッグ用一時処理を実行する",
+          "モックテスト用一時処理を実行する"
         ],
         "sub_systems": []
       }
@@ -176,78 +171,72 @@
   "activity_diagrams": {
     "diagrams": [
       {
-        "use_case_name": "モックテスト用一時文字列を取得する",
+        "use_case_name": "モックテスト用一時処理を実行する",
         "diagram": [
           "@startuml",
-          "title モックテスト用一時文字列を取得する",
+          "title モックテスト用一時処理を実行する",
           "",
-          "|利用者またはモックテスト処理|",
+          "|呼び出し元|",
           "start",
-          ":モックテスト用の一時値の取得を要求する;",
-          ":要求をシステムへ渡す;",
+          ":モックテスト用一時処理の実行を要求する;",
+          ":実行要求をシステムへ送信する;",
           "",
-          "|一時文字列提供システム|",
-          ":モックテスト用の取得要求を受け付ける;",
-          ":追加の入力値や外部システムへの接続を必要としないことを確認する;",
-          ":モックテスト用に定められた固定文字列\\n「temp for mock test」を取得する;",
-          ":取得した固定文字列を応答データとして設定する;",
-          ":応答データを要求元へ返却する;",
+          "|システム|",
+          ":実行要求を受け付ける;",
+          ":モックテスト用の一時処理を実行する;",
+          ":処理結果として「temp for mock test」を生成する;",
+          ":生成した結果を呼び出し元へ返す;",
           "",
-          "|利用者またはモックテスト処理|",
+          "|呼び出し元|",
           ":「temp for mock test」を受け取る;",
-          ":受け取った文字列をモックテスト用の一時値として利用する;",
           "stop",
           "@enduml"
         ],
         "file_id": null
       },
       {
-        "use_case_name": "デバッグ用一時文字列を取得する",
+        "use_case_name": "デバッグ用一時処理を実行する",
         "diagram": [
           "@startuml",
-          "title デバッグ用一時文字列を取得する",
+          "title デバッグ用一時処理を実行する",
           "",
-          "|利用者またはデバッグ処理|",
+          "|呼び出し元|",
           "start",
-          ":デバッグ用の一時値の取得を要求する;",
-          ":要求をシステムへ渡す;",
+          ":デバッグ用一時処理の実行を要求する;",
+          ":実行要求をシステムへ送信する;",
           "",
-          "|一時文字列提供システム|",
-          ":デバッグ用の取得要求を受け付ける;",
-          ":追加の入力値や外部システムへの接続を必要としないことを確認する;",
-          ":デバッグ用に定められた固定文字列\\n「temp for debugging」を取得する;",
-          ":取得した固定文字列を応答データとして設定する;",
-          ":応答データを要求元へ返却する;",
+          "|システム|",
+          ":実行要求を受け付ける;",
+          ":デバッグ用の一時処理を実行する;",
+          ":処理結果として「temp for debugging」を生成する;",
+          ":生成した結果を呼び出し元へ返す;",
           "",
-          "|利用者またはデバッグ処理|",
+          "|呼び出し元|",
           ":「temp for debugging」を受け取る;",
-          ":受け取った文字列をデバッグ用の一時値として利用する;",
           "stop",
           "@enduml"
         ],
         "file_id": null
       },
       {
-        "use_case_name": "テスト用一時文字列を取得する",
+        "use_case_name": "テスト用一時処理を実行する",
         "diagram": [
           "@startuml",
-          "title テスト用一時文字列を取得する",
+          "title テスト用一時処理を実行する",
           "",
-          "|利用者またはテスト処理|",
+          "|呼び出し元|",
           "start",
-          ":テスト用の一時値の取得を要求する;",
-          ":要求をシステムへ渡す;",
+          ":テスト用一時処理の実行を要求する;",
+          ":実行要求をシステムへ送信する;",
           "",
-          "|一時文字列提供システム|",
-          ":テスト用の取得要求を受け付ける;",
-          ":追加の入力値や外部システムへの接続を必要としないことを確認する;",
-          ":テスト用に定められた固定文字列\\n「temp for testing」を取得する;",
-          ":取得した固定文字列を応答データとして設定する;",
-          ":応答データを要求元へ返却する;",
+          "|システム|",
+          ":実行要求を受け付ける;",
+          ":テスト用の一時処理を実行する;",
+          ":処理結果として「temp for testing」を生成する;",
+          ":生成した結果を呼び出し元へ返す;",
           "",
-          "|利用者またはテスト処理|",
+          "|呼び出し元|",
           ":「temp for testing」を受け取る;",
-          ":受け取った文字列をテスト用の一時値として利用する;",
           "stop",
           "@enduml"
         ],
@@ -274,204 +263,162 @@
   "sequence_diagram_data": {
     "scenarios": [
       {
-        "name": "テスト用一時文字列を取得する",
-        "description": "テスト処理がSRC/temp_module.pyのTempModuleを生成し、runメソッドを呼び出す。TempModuleは外部入力、外部システム、データベース、通信処理を行わず、固定文字列「temp for testing」を戻り値として返却する。テスト処理は返却された文字列をテスト用の一時値として利用する。",
+        "name": "テスト用一時処理を実行する",
+        "description": "呼び出し元がSRC/temp_module.pyのTempModuleを生成または利用し、run()を呼び出す。TempModuleは外部依存や他モジュールとの連携を行わず、固定値「temp for testing」を生成して呼び出し元へ返す。呼び出し元は返却されたテスト用の結果を受け取る。",
         "sub_scenarios": [
-          "テスト処理がSRC/temp_module.pyのTempModuleを生成する。",
-          "テスト処理が生成したTempModuleのrunメソッドを呼び出す。",
-          "TempModuleが呼び出しを受け付ける。",
-          "TempModuleが外部入力、外部システム、データベース、通信処理を必要としない状態で処理する。",
-          "TempModuleが固定文字列「temp for testing」を戻り値として設定する。",
-          "TempModuleが固定文字列「temp for testing」をテスト処理へ返却する。",
-          "テスト処理が返却された「temp for testing」を受け取る。",
-          "テスト処理が受け取った文字列をテスト用の一時値として利用する。"
+          "呼び出し元がSRC/temp_module.pyからTempModuleを生成または利用する",
+          "呼び出し元がTempModuleのrun()を呼び出す",
+          "TempModuleが外部依存や他モジュールとの連携を行わずに処理を実行する",
+          "TempModuleが固定値「temp for testing」を生成する",
+          "TempModuleが生成した「temp for testing」を呼び出し元へ返す",
+          "呼び出し元が返却されたテスト用の結果「temp for testing」を受け取る"
         ]
       },
       {
-        "name": "デバッグ用一時文字列を取得する",
-        "description": "デバッグ処理がSRC/temp_module2.pyのTempModule2を生成し、runメソッドを呼び出す。TempModule2は外部入力、外部システム、データベース、通信処理を行わず、固定文字列「temp for debugging」を戻り値として返却する。デバッグ処理は返却された文字列をデバッグ用の一時値として利用する。",
+        "name": "デバッグ用一時処理を実行する",
+        "description": "呼び出し元がSRC/temp_module2.pyのTempModule2を生成または利用し、run()を呼び出す。TempModule2は外部依存や他モジュールとの連携を行わず、固定値「temp for debugging」を生成して呼び出し元へ返す。呼び出し元は返却されたデバッグ用の結果を受け取る。",
         "sub_scenarios": [
-          "デバッグ処理がSRC/temp_module2.pyのTempModule2を生成する",
-          "デバッグ処理が生成したTempModule2のrunメソッドを呼び出す",
-          "TempModule2が外部入力、外部システム、データベース、通信処理を使用せずに処理する",
-          "TempModule2が固定文字列「temp for debugging」を取得する",
-          "TempModule2が固定文字列「temp for debugging」をrunメソッドの戻り値としてデバッグ処理へ返却する",
-          "デバッグ処理が返却された「temp for debugging」を受け取る",
-          "デバッグ処理が受け取った文字列をデバッグ用の一時値として利用する"
+          "呼び出し元がSRC/temp_module2.pyのTempModule2を生成または既存のインスタンスを利用する",
+          "呼び出し元がTempModule2のrun()を呼び出す",
+          "TempModule2が外部依存や他モジュールとの連携を行わずに処理を実行する",
+          "TempModule2が固定値「temp for debugging」を生成する",
+          "TempModule2が生成した「temp for debugging」を呼び出し元へ返す",
+          "呼び出し元が返却されたデバッグ用の結果「temp for debugging」を受け取る"
         ]
       },
       {
-        "name": "モックテスト用一時文字列を取得する",
-        "description": "モックテスト処理がSRC/temp_module3.pyのTempModule3を生成し、runメソッドを呼び出す。TempModule3は外部入力、外部システム、データベース、通信処理を行わず、固定文字列「temp for mock test」を戻り値として返却する。モックテスト処理は返却された文字列をモックテスト用の一時値として利用する。",
+        "name": "モックテスト用一時処理を実行する",
+        "description": "呼び出し元がSRC/temp_module3.pyのTempModule3を生成または利用し、run()を呼び出す。TempModule3は外部依存や他モジュールとの連携を行わず、固定値「temp for mock test」を生成して呼び出し元へ返す。呼び出し元は返却されたモックテスト用の結果を受け取る。",
         "sub_scenarios": [
-          "モックテスト処理が、モックテスト用の一時文字列の取得を要求する。",
-          "モックテスト処理が、SRC/temp_module3.pyからTempModule3クラスを利用可能にする。",
-          "モックテスト処理がTempModule3のインスタンスを生成する。",
-          "TempModule3が、外部入力、外部システム、データベース、通信処理を必要としない状態で生成される。",
-          "モックテスト処理が生成したTempModule3インスタンスのrunメソッドを呼び出す。",
-          "TempModule3のrunメソッドが、固定文字列「temp for mock test」を生成する。",
-          "TempModule3のrunメソッドが、生成した固定文字列「temp for mock test」を戻り値として返却する。",
-          "モックテスト処理が返却された「temp for mock test」を受け取る。",
-          "モックテスト処理が受け取った文字列をモックテスト用の一時値として利用する。"
+          "呼び出し元がSRC/temp_module3.pyのTempModule3を生成または利用可能な状態にする。",
+          "呼び出し元がTempModule3のrun()を呼び出して、モックテスト用一時処理の実行を要求する。",
+          "TempModule3が実行要求を受け付ける。",
+          "TempModule3が外部依存や他モジュールとの連携を行わずに処理を実行する。",
+          "TempModule3が固定値「temp for mock test」を処理結果として生成する。",
+          "TempModule3が生成した「temp for mock test」を呼び出し元へ返す。",
+          "呼び出し元が返却された「temp for mock test」を受け取る。"
         ]
       }
     ],
     "participants": [
       {
-        "name": "テスト用一時文字列を取得する",
+        "name": "テスト用一時処理を実行する",
         "participants": [
-          "テスト処理",
+          "呼び出し元",
           "TempModule"
         ]
       },
       {
-        "name": "デバッグ用一時文字列を取得する",
+        "name": "デバッグ用一時処理を実行する",
         "participants": [
-          "デバッグ処理",
-          "SRC/temp_module2.py",
+          "呼び出し元",
           "TempModule2"
         ]
       },
       {
-        "name": "モックテスト用一時文字列を取得する",
+        "name": "モックテスト用一時処理を実行する",
         "participants": [
-          "モックテスト処理",
-          "TempModule3",
-          "SRC/temp_module3.py"
+          "呼び出し元",
+          "TempModule3"
         ]
       }
     ],
     "sequence_diagrams": [
       {
-        "scenario_name": "テスト用一時文字列を取得する",
+        "scenario_name": "テスト用一時処理を実行する",
         "sequence_diagram": [
           "@startuml",
-          "title テスト用一時文字列を取得する",
+          "title テスト用一時処理を実行する",
           "",
-          "participant \"テスト処理\" as Test",
+          "participant \"呼び出し元\" as Caller",
           "participant \"TempModule\" as TempModule",
           "",
-          "== テスト処理がSRC/temp_module.pyのTempModuleを生成する。 ==",
-          "Test -> TempModule: TempModuleを生成する",
-          "activate TempModule",
-          "TempModule -> TempModule: インスタンスを初期化する",
-          "deactivate TempModule",
-          "",
-          "== テスト処理が生成したTempModuleのrunメソッドを呼び出す。 ==",
-          "Test -> TempModule: run()を呼び出す",
+          "== 呼び出し元がSRC/temp_module.pyからTempModuleを生成または利用する ==",
+          "Caller -> TempModule: TempModuleを生成または利用する",
           "activate TempModule",
           "",
-          "== TempModuleが呼び出しを受け付ける。 ==",
-          "TempModule -> TempModule: run()呼び出しを受け付ける",
+          "== 呼び出し元がTempModuleのrun()を呼び出す ==",
+          "Caller -> TempModule: run()",
           "",
-          "== TempModuleが外部入力、外部システム、データベース、通信処理を必要としない状態で処理する。 ==",
-          "TempModule -> TempModule: 外部入力・外部システム・データベース・通信処理なしで処理する",
+          "== TempModuleが外部依存や他モジュールとの連携を行わずに処理を実行する ==",
+          "TempModule -> TempModule: 外部依存や他モジュールとの連携なしで処理を実行する",
           "",
-          "== TempModuleが固定文字列「temp for testing」を戻り値として設定する。 ==",
-          "TempModule -> TempModule: 戻り値に「temp for testing」を設定する",
+          "== TempModuleが固定値「temp for testing」を生成する ==",
+          "TempModule -> TempModule: 「temp for testing」を生成する",
           "",
-          "== TempModuleが固定文字列「temp for testing」をテスト処理へ返却する。 ==",
-          "TempModule --> Test: 「temp for testing」を返却する",
+          "== TempModuleが生成した「temp for testing」を呼び出し元へ返す ==",
+          "TempModule --> Caller: 「temp for testing」",
           "deactivate TempModule",
           "",
-          "== テスト処理が返却された「temp for testing」を受け取る。 ==",
-          "Test -> Test: 「temp for testing」を受け取る",
-          "",
-          "== テスト処理が受け取った文字列をテスト用の一時値として利用する。 ==",
-          "Test -> Test: 受け取った文字列をテスト用の一時値として利用する",
+          "== 呼び出し元が返却されたテスト用の結果「temp for testing」を受け取る ==",
+          "Caller -> Caller: 返却された「temp for testing」を受け取る",
           "",
           "@enduml"
         ]
       },
       {
-        "scenario_name": "デバッグ用一時文字列を取得する",
+        "scenario_name": "デバッグ用一時処理を実行する",
         "sequence_diagram": [
           "@startuml",
-          "title デバッグ用一時文字列を取得する",
+          "title デバッグ用一時処理を実行する",
           "",
-          "participant \"デバッグ処理\" as Debug",
-          "participant \"SRC/temp_module2.py\" as Module",
+          "participant \"呼び出し元\" as Caller",
           "participant \"TempModule2\" as TempModule2",
           "",
-          "== デバッグ処理がSRC/temp_module2.pyのTempModule2を生成する ==",
-          "Debug -> Module: TempModule2の生成を要求",
-          "activate Module",
-          "Module -> TempModule2: TempModule2を生成",
-          "activate TempModule2",
-          "TempModule2 --> Module: インスタンス生成完了",
-          "deactivate TempModule2",
-          "Module --> Debug: TempModule2インスタンスを返却",
-          "deactivate Module",
+          "== 呼び出し元がSRC/temp_module2.pyのTempModule2を生成または既存のインスタンスを利用する ==",
+          "Caller -> TempModule2: TempModule2を生成または既存のインスタンスを利用する",
           "",
-          "== デバッグ処理が生成したTempModule2のrunメソッドを呼び出す ==",
-          "Debug -> TempModule2: run()",
+          "== 呼び出し元がTempModule2のrun()を呼び出す ==",
+          "Caller -> TempModule2: run()",
           "activate TempModule2",
           "",
-          "== TempModule2が外部入力、外部システム、データベース、通信処理を使用せずに処理する ==",
-          "TempModule2 -> TempModule2: 外部入力・外部システム・データベース・通信処理を使用せずに処理",
+          "== TempModule2が外部依存や他モジュールとの連携を行わずに処理を実行する ==",
+          "TempModule2 -> TempModule2: 外部依存や他モジュールとの連携なしで処理を実行する",
           "",
-          "== TempModule2が固定文字列「temp for debugging」を取得する ==",
-          "TempModule2 -> TempModule2: 固定文字列「temp for debugging」を取得",
+          "== TempModule2が固定値「temp for debugging」を生成する ==",
+          "TempModule2 -> TempModule2: 「temp for debugging」を生成する",
           "",
-          "== TempModule2が固定文字列「temp for debugging」をrunメソッドの戻り値としてデバッグ処理へ返却する ==",
-          "TempModule2 --> Debug: 「temp for debugging」",
+          "== TempModule2が生成した「temp for debugging」を呼び出し元へ返す ==",
+          "TempModule2 --> Caller: 「temp for debugging」",
           "deactivate TempModule2",
           "",
-          "== デバッグ処理が返却された「temp for debugging」を受け取る ==",
-          "Debug -> Debug: 「temp for debugging」を受け取る",
-          "",
-          "== デバッグ処理が受け取った文字列をデバッグ用の一時値として利用する ==",
-          "Debug -> Debug: 受け取った文字列をデバッグ用の一時値として利用",
+          "== 呼び出し元が返却されたデバッグ用の結果「temp for debugging」を受け取る ==",
+          "Caller -> Caller: 返却された「temp for debugging」を受け取る",
           "",
           "@enduml"
         ]
       },
       {
-        "scenario_name": "モックテスト用一時文字列を取得する",
+        "scenario_name": "モックテスト用一時処理を実行する",
         "sequence_diagram": [
           "@startuml",
-          "title モックテスト用一時文字列を取得する",
+          "title モックテスト用一時処理を実行する",
           "",
-          "participant \"モックテスト処理\" as MockTest",
+          "actor \"呼び出し元\" as Caller",
           "participant \"TempModule3\" as TempModule3",
-          "participant \"SRC/temp_module3.py\" as SourceFile",
           "",
-          "== モックテスト処理が、モックテスト用の一時文字列の取得を要求する。 ==",
-          "activate MockTest",
-          "MockTest -> TempModule3: モックテスト用の一時文字列の取得を要求",
+          "== 呼び出し元がSRC/temp_module3.pyのTempModule3を生成または利用可能な状態にする。 ==",
+          "Caller -> TempModule3 : TempModule3を生成または利用可能な状態にする",
           "",
-          "== モックテスト処理が、SRC/temp_module3.pyからTempModule3クラスを利用可能にする。 ==",
-          "MockTest -> SourceFile: TempModule3クラスの利用を要求",
-          "activate SourceFile",
-          "SourceFile -> MockTest: TempModule3クラスを利用可能にする",
-          "deactivate SourceFile",
-          "",
-          "== モックテスト処理がTempModule3のインスタンスを生成する。 ==",
-          "MockTest -> TempModule3: new TempModule3()",
+          "== 呼び出し元がTempModule3のrun()を呼び出して、モックテスト用一時処理の実行を要求する。 ==",
+          "Caller -> TempModule3 : run()",
           "activate TempModule3",
           "",
-          "== TempModule3が、外部入力、外部システム、データベース、通信処理を必要としない状態で生成される。 ==",
-          "TempModule3 -> TempModule3: 外部依存なしでインスタンスを初期化",
-          "TempModule3 --> MockTest: TempModule3インスタンスを返却",
+          "== TempModule3が実行要求を受け付ける。 ==",
+          "TempModule3 -> TempModule3 : 実行要求を受け付ける",
+          "",
+          "== TempModule3が外部依存や他モジュールとの連携を行わずに処理を実行する。 ==",
+          "TempModule3 -> TempModule3 : 外部依存や他モジュールとの連携なしで処理を実行する",
+          "",
+          "== TempModule3が固定値「temp for mock test」を処理結果として生成する。 ==",
+          "TempModule3 -> TempModule3 : 「temp for mock test」を生成する",
+          "",
+          "== TempModule3が生成した「temp for mock test」を呼び出し元へ返す。 ==",
+          "TempModule3 --> Caller : 「temp for mock test」",
           "deactivate TempModule3",
           "",
-          "== モックテスト処理が生成したTempModule3インスタンスのrunメソッドを呼び出す。 ==",
-          "MockTest -> TempModule3: run()",
-          "activate TempModule3",
-          "",
-          "== TempModule3のrunメソッドが、固定文字列「temp for mock test」を生成する。 ==",
-          "TempModule3 -> TempModule3: 固定文字列「temp for mock test」を生成",
-          "",
-          "== TempModule3のrunメソッドが、生成した固定文字列「temp for mock test」を戻り値として返却する。 ==",
-          "TempModule3 --> MockTest: 「temp for mock test」",
-          "deactivate TempModule3",
-          "",
-          "== モックテスト処理が返却された「temp for mock test」を受け取る。 ==",
-          "MockTest -> MockTest: 「temp for mock test」を受け取る",
-          "",
-          "== モックテスト処理が受け取った文字列をモックテスト用の一時値として利用する。 ==",
-          "MockTest -> MockTest: 受け取った文字列をモックテスト用の一時値として利用する",
-          "deactivate MockTest",
+          "== 呼び出し元が返却された「temp for mock test」を受け取る。 ==",
+          "Caller -> Caller : 「temp for mock test」を受け取る",
           "",
           "@enduml"
         ]
@@ -484,53 +431,53 @@
     ],
     "naming_conventions": {
       "folders": {
-        "purpose": "フォルダ名はPythonプロジェクトの既存規約に合わせて大文字のSRCを使用し、追加の階層は作成しない。",
+        "purpose": "フォルダ名は小文字または既存のプロジェクト規約に従う大文字表記を使用し、今回の既定のソースフォルダ名であるSRCを維持する。",
         "example": "SRC"
       },
       "files": {
-        "purpose": "Pythonモジュールのファイル名は小文字のスネークケースを使用し、各クラスの役割を表す名前にする。",
+        "purpose": "Pythonファイル名は小文字のスネークケースを使用し、定義するクラスの役割を簡潔に表す。各ファイルには対応するクラスを1つだけ配置する。",
         "example": "temp_module.py"
       },
       "classes": {
-        "purpose": "クラス名はPythonの慣例に従い、単語ごとの先頭を大文字にするパスカルケースを使用する。",
+        "purpose": "クラス名はPythonの慣例に従ってパスカルケースを使用し、ファイル名に対応する明確なクラス名にする。",
         "example": "TempModule"
       },
       "functions": {
-        "purpose": "メソッド名は小文字のスネークケースを使用し、要求された処理名をそのまま表現する。",
+        "purpose": "メソッド名は小文字のスネークケースを使用する。各クラスの実行メソッドは要件で定められたrunという名前に統一する。",
         "example": "run"
       },
       "variables": {
-        "purpose": "変数を追加する場合は小文字のスネークケースを使用する。ただし、要件にない変数は定義しない。",
-        "example": "result_value"
+        "purpose": "変数は小文字のスネークケースを使用する。ただし本要件では追加の変数を定義しない。",
+        "example": "temporary_value"
       },
       "constants": {
-        "purpose": "定数を追加する場合は大文字のスネークケースを使用する。ただし、要件にない定数は定義しない。",
+        "purpose": "定数は大文字のスネークケースを使用する。ただし本要件では定数を定義しない。",
         "example": "DEFAULT_VALUE"
       }
     },
     "file_placement_rules": {
       "source_modules": {
-        "description": "指定された3つのPythonモジュールのみを配置する単一のソースディレクトリ。各モジュールは対応するクラスとrunメソッドだけを定義し、外部依存関係や追加コードを持たせない。",
+        "description": "3つの独立したPythonソースモジュールを配置する唯一のディレクトリ。各モジュールは対応するクラスとrunメソッドだけを定義し、インポート、コメント、docstring、外部依存、他モジュールへの依存を持たない。",
         "location": "SRC/",
         "example": "SRC/"
       },
       "presentation_entry_points": {
-        "description": "ユーザーインターフェース、HTTP処理、CLI、エントリーポイント用のファイルは本プロジェクトの要件に存在しないため配置しない。SRC/直下のモジュールをプレゼンテーション層として拡張してはならない。",
+        "description": "UI、HTTPエンドポイント、CLIなどのプレゼンテーション層およびエントリーポイント用ディレクトリは設けない。本プロジェクトのクラスはテスト用の独立モジュールであり、プレゼンテーションコードを配置してはならない。",
         "location": "SRC/",
         "example": "SRC/"
       },
       "application_business_logic": {
-        "description": "アプリケーションサービスや複雑な業務フロー用のファイルは配置しない。要求された各runメソッドの固定文字列返却以外の処理層を追加してはならない。",
+        "description": "アプリケーションサービスや業務処理専用のサブディレクトリは設けない。要求された各クラスは独立した最小単位として配置し、追加のサービス層や業務ロジック層を作成してはならない。",
         "location": "SRC/",
         "example": "SRC/"
       },
       "domain_models_and_rules": {
-        "description": "ドメインモデル、エンティティ、値オブジェクト、ドメインルール用のファイルは要件に存在しないため配置しない。指定された3クラスをドメイン層へ分割してはならない。",
+        "description": "ドメインモデルやドメインルール専用のサブディレクトリは設けない。複数モジュールにまたがるモデル、ルール、共有基底クラスを追加せず、各クラスを独立して管理する。",
         "location": "SRC/",
         "example": "SRC/"
       },
       "infrastructure_persistence": {
-        "description": "データベース、ファイル永続化、通信、外部サービス連携などのインフラストラクチャ用ファイルは配置しない。標準ライブラリや外部パッケージの依存も追加しない。",
+        "description": "データベース、ファイル永続化、外部サービス接続などのインフラストラクチャコード用ディレクトリは設けない。標準ライブラリを含むインポートや外部依存を追加してはならない。",
         "location": "SRC/",
         "example": "SRC/"
       }
@@ -538,15 +485,15 @@
     "module_partitioning_policies": [
       {
         "title": "単一ソースディレクトリ",
-        "description": "小規模なモノリシック構成として、すべての実装をSRC/直下に集約する。presentation、application、domain、infrastructureなどの未要求のサブディレクトリは作成せず、構造を最小限に保つ。"
+        "description": "小規模なモノリシック構成として、すべての実装をSRCディレクトリ直下に配置する。presentation、application、domain、infrastructureなどの追加レイヤーディレクトリは作成せず、構造を最小限に保つ。"
       },
       {
-        "title": "機能単位のモジュール分離",
-        "description": "TempModule、TempModule2、TempModule3をそれぞれ独立したPythonモジュールに分ける。各モジュールは対応するクラスとrunメソッドのみを持ち、モジュール間の依存や共有実装を設けないことで、指定された機能境界を維持する。"
+        "title": "クラス単位の独立モジュール",
+        "description": "各Pythonモジュールは1つのクラスだけを定義し、TempModule、TempModule2、TempModule3を相互に分離する。モジュール間のインポートや共有実装を禁止し、各クラスを単独で利用およびテストできる境界を維持する。"
       },
       {
-        "title": "追加レイヤーの禁止",
-        "description": "外部インターフェース、ユーザーインターフェース、永続化、通信、アプリケーションサービスなどは要件に含まれないため、これらに対応するディレクトリやモジュールを追加しない。SRC/直下の3モジュールだけで要件を完結させる。"
+        "title": "最小実装の厳守",
+        "description": "各クラスには要件で指定されたrunメソッドだけを実装し、指定された文字列を返す。コメント、docstring、インポート、補助関数、定数、その他のコードを追加せず、物理的なコード構成にも不要なファイルやディレクトリを導入しない。"
       }
     ]
   }
