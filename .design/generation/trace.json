@@ -1,69 +1,81 @@
 {
  "items": {
   "CLS-001": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "anchored",
+   "state": "implemented",
    "symbol": "TempModule",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-001.MTH-01": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "TempModule.TempModule.run",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-002": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "anchored",
+   "state": "implemented",
    "symbol": "TempModule2",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-002.MTH-01": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "TempModule2.TempModule2.run",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-003": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "anchored",
+   "state": "implemented",
    "symbol": "TempModule3",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-003.MTH-01": {
-   "commit": null,
+   "commit": "aa3f802f9ae822132c8844bf4936926b42d2c6fb",
    "files": [
     "SRC/test_debug_support.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "TempModule3.TempModule3.run",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_test_debug_support.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   }
  },
