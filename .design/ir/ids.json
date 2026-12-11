@@ -1,0 +1,5 @@
+{
+ "function:SRC/support_test_debugging.py::GetTestingTemporaryResult()::SRC/support_test_debugging.py": "FNC-001",
+ "function:SRC/support_test_debugging.py::GetDebuggingTemporaryResult()::SRC/support_test_debugging.py": "FNC-002",
+ "function:SRC/support_test_debugging.py::GetMockTestingTemporaryResult()::SRC/support_test_debugging.py": "FNC-003"
+}

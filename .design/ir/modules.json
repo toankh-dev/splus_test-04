@@ -1,0 +1,58 @@
+{
+ "classes": [],
+ "functions": [
+  {
+   "id": "FNC-001",
+   "source_refs": [
+    "detailed:method_design/SRC/support_test_debugging.py::GetTestingTemporaryResult()::SRC/support_test_debugging.py"
+   ],
+   "name": "GetTestingTemporaryResult",
+   "qualified_name": "GetTestingTemporaryResult",
+   "params": [],
+   "return_type": "str",
+   "description": "テスト用の固定された一時結果を返す。\n\n1. [応答] テスト用の固定値を返す。",
+   "exceptions": {},
+   "api_path": null,
+   "access": null,
+   "modifiers": [],
+   "node_id": "method::GetTestingTemporaryResult",
+   "file": "SRC/support_test_debugging.py"
+  },
+  {
+   "id": "FNC-002",
+   "source_refs": [
+    "detailed:method_design/SRC/support_test_debugging.py::GetDebuggingTemporaryResult()::SRC/support_test_debugging.py"
+   ],
+   "name": "GetDebuggingTemporaryResult",
+   "qualified_name": "GetDebuggingTemporaryResult",
+   "params": [],
+   "return_type": "str",
+   "description": "デバッグ用の固定された一時結果を返す。\n\n1. [応答] デバッグ用の固定値を返す。",
+   "exceptions": {},
+   "api_path": null,
+   "access": null,
+   "modifiers": [],
+   "node_id": "method::GetDebuggingTemporaryResult",
+   "file": "SRC/support_test_debugging.py"
+  },
+  {
+   "id": "FNC-003",
+   "source_refs": [
+    "detailed:method_design/SRC/support_test_debugging.py::GetMockTestingTemporaryResult()::SRC/support_test_debugging.py"
+   ],
+   "name": "GetMockTestingTemporaryResult",
+   "qualified_name": "GetMockTestingTemporaryResult",
+   "params": [],
+   "return_type": "str",
+   "description": "モックテスト用の固定された一時結果を返す。\n\n1. [応答] モックテスト用の固定値を返す。",
+   "exceptions": {},
+   "api_path": null,
+   "access": null,
+   "modifiers": [],
+   "node_id": "method::GetMockTestingTemporaryResult",
+   "file": "SRC/support_test_debugging.py"
+  }
+ ],
+ "edges": [],
+ "unresolved": false
+}
