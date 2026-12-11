@@ -1,0 +1,10 @@
+{
+ "assumption:lint:LNT-001": "ASM-001",
+ "class:SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing": "CLS-001",
+ "method:CLS-001:run()": "CLS-001.MTH-01",
+ "class:SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing": "CLS-002",
+ "method:CLS-002:run()": "CLS-002.MTH-01",
+ "class:SRC/execute_temporary_processing.py::ExecuteMockTestTemporaryProcessing": "CLS-003",
+ "method:CLS-003:run()": "CLS-003.MTH-01",
+ "lint:llm:ambiguity:CLS-001.MTH-01,CLS-002.MTH-01,CLS-003.MTH-01:The three run() methods are defined only by their return type; the design does not specify what temporary processing each method performs, what input or state it uses, or what the returned string represents. An implementer cannot determine the required behavior or produce compatible callers from these definitions.": "LNT-001"
+}

@@ -1,0 +1,97 @@
+{
+ "classes": [
+  {
+   "id": "CLS-001",
+   "source_refs": [
+    "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing"
+   ],
+   "name": "ExecuteTestTemporaryProcessing",
+   "file": "SRC/execute_temporary_processing.py",
+   "description": "テスト用の一時処理を実行する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-001.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteTestTemporaryProcessing.ExecuteTestTemporaryProcessing.run"
+     ],
+     "name": "ExecuteTestTemporaryProcessing.run",
+     "qualified_name": "ExecuteTestTemporaryProcessing.ExecuteTestTemporaryProcessing.run",
+     "params": [],
+     "return_type": "str",
+     "description": "テスト用の一時処理を実行し、「temp for testing」という結果を返す。\n\n1. [処理] テスト用の一時処理を実行する。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::ExecuteTestTemporaryProcessing"
+  },
+  {
+   "id": "CLS-002",
+   "source_refs": [
+    "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing"
+   ],
+   "name": "ExecuteDebugTemporaryProcessing",
+   "file": "SRC/execute_temporary_processing.py",
+   "description": "デバッグ用の一時処理を実行する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-002.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteDebugTemporaryProcessing.ExecuteDebugTemporaryProcessing.run"
+     ],
+     "name": "ExecuteDebugTemporaryProcessing.run",
+     "qualified_name": "ExecuteDebugTemporaryProcessing.ExecuteDebugTemporaryProcessing.run",
+     "params": [],
+     "return_type": "str",
+     "description": "デバッグ用の一時処理を実行し、「temp for debugging」という結果を返す。\n\n1. [処理] デバッグ用の一時処理を実行する。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::ExecuteDebugTemporaryProcessing"
+  },
+  {
+   "id": "CLS-003",
+   "source_refs": [
+    "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteMockTestTemporaryProcessing"
+   ],
+   "name": "ExecuteMockTestTemporaryProcessing",
+   "file": "SRC/execute_temporary_processing.py",
+   "description": "モックテスト用の一時処理を実行する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-003.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/execute_temporary_processing.py::ExecuteMockTestTemporaryProcessing.ExecuteMockTestTemporaryProcessing.run"
+     ],
+     "name": "ExecuteMockTestTemporaryProcessing.run",
+     "qualified_name": "ExecuteMockTestTemporaryProcessing.ExecuteMockTestTemporaryProcessing.run",
+     "params": [],
+     "return_type": "str",
+     "description": "モックテスト用の一時処理を実行し、「temp for mock test」という結果を返す。\n\n1. [処理] モックテスト用の一時処理を実行する。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::ExecuteMockTestTemporaryProcessing"
+  }
+ ],
+ "functions": [],
+ "edges": [],
+ "unresolved": false
+}

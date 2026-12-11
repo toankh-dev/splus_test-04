@@ -1,0 +1,7 @@
+{
+ "entries": [],
+ "naming_rules": [
+  "Modules, functions, variables and files: snake_case. Classes: PascalCase. Constants: UPPER_SNAKE_CASE.",
+  "A test of `src/a.py` is `tests/test_a.py`, its functions are `test_<what is tested>`."
+ ]
+}

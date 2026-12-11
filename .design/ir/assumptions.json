@@ -1,0 +1,13 @@
+[
+ {
+  "id": "ASM-001",
+  "source_refs": [
+   "lint:LNT-001"
+  ],
+  "kind": "ambiguity",
+  "item_id": "CLS-001.MTH-01",
+  "text": "The three run() methods are defined only by their return type; the design does not specify what temporary processing each method performs, what input or state it uses, or what the returned string represents. An implementer cannot determine the required behavior or produce compatible callers from these definitions. Assumed: Specify the processing performed by each run() method, its inputs and their sources, the meaning and format of the returned string, and any errors or side effects.",
+  "severity": "high",
+  "flagged_item_ids": []
+ }
+]
