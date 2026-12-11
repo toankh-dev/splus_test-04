@@ -1,4 +1,4 @@
-"""test_debug_support: 設計書(設計IR)から作られたスタブ。メソッドの本体は実装されていません。"""
+"""test_debug_support: テスト、デバッグ、モック確認用の固定応答を提供します。"""
 from __future__ import annotations
 
 

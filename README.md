@@ -23,6 +23,14 @@ Windowsでは `./setup.ps1`(インストールのみは `-SetupOnly`)を使い�
 
 ソースコード中の `design-id: <ID>` というコメントの `<ID>` は、設計IR(`.design/ir/`)の項目のIDです(クラス、メソッド、API、画面など)。対応表は `.design/generation/trace.json` にあります。
 
+## 未実装項目 (Not implemented)
+
+以下の設計IDは生成時の単位としてソースに残っていますが、未実装の処理ではありません。設計で具体的な処理が未定義だったため、現時点では固定応答として実装しています。
+
+- **CLS-001 / CLS-001.MTH-01:** `TempModule.run()` は `temp for testing` を返します。
+- **CLS-002 / CLS-002.MTH-01:** `TempModule2.run()` は `temp for debugging` を返します。
+- **CLS-003 / CLS-003.MTH-01:** `TempModule3.run()` は `temp for mock test` を返します。
+
 ## 未解決の設計仮定
 
 - **ASM-001 (高):** `run()` の戻り値型だけが設計され、操作、文字列の内容、エラー、または副作用が定義されていません。現実装では、各クラスのdocstringおよび固定文字列を契約として扱います。`TempModule` は `temp for testing`、`TempModule2` は `temp for debugging`、`TempModule3` は `temp for mock test` を返し、副作用や想定エラーはありません。将来の設計更新でこの契約を明示的に確定してください。
