@@ -1,0 +1,8 @@
+-r requirements.txt
+# テストと型チェックの依存関係
+httpx
+jsonschema
+mypy
+pytest
+pyyaml
+requests
