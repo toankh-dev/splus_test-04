@@ -1,0 +1,55 @@
+{
+  "class_design": {
+    "class_diagram": [
+      "@startuml",
+      "package \"\" {",
+      "class \"GetDebugMessage\" as __GetDebugMessage {",
+      "  run()",
+      "}",
+      "}",
+      "@enduml"
+    ],
+    "files": {
+      "SRC/get_test_debug_mock_messages.py": [
+        {
+          "class_id": "GetDebugMessage::SRC/get_test_debug_mock_messages.py",
+          "class_name": "GetDebugMessage",
+          "class_detailed_design": {
+            "class_name": "GetDebugMessage",
+            "class_description": "デバッグ用メッセージを提供する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "GetDebugMessage.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "固定されたデバッグ用メッセージを返す。",
+                "description": "固定されたデバッグ用メッセージを返す。\n\n1. [応答] 固定されたデバッグ用メッセージを返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "method_design": {
+    "files": {}
+  },
+  "interface_design": {
+    "endpoints": []
+  },
+  "folder_structure": {
+    "summaries": {},
+    "folder_structure": [
+      "SRC/",
+      "└── get_test_debug_mock_messages.py"
+    ]
+  }
+}
