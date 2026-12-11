@@ -2,31 +2,73 @@
   "class_design": {
     "class_diagram": [
       "@startuml",
+      "package \"\" {",
+      "class \"ExecuteTestTemporaryProcessing\" as __ExecuteTestTemporaryProcessing {",
+      "  run()",
+      "}",
+      "class \"ExecuteDebugTemporaryProcessing\" as __ExecuteDebugTemporaryProcessing {",
+      "  run()",
+      "}",
+      "}",
       "@enduml"
     ],
-    "files": {}
-  },
-  "method_design": {
     "files": {
-      "SRC/provide_temporary_test_values.py": [
+      "SRC/execute_temporary_processing.py": [
         {
-          "method_id": "GetTestTemporaryString()::SRC/provide_temporary_test_values.py",
-          "method_name": "GetTestTemporaryString",
-          "method_detail": {
-            "description": "テスト用の一時文字列を返却する。\n\n1. [応答] テスト用の固定文字列を返却する。",
-            "access_modifier": null,
-            "other_modifiers": [],
-            "params": [],
-            "return_type": "str",
-            "returns": null,
-            "exceptions": {},
-            "api_path": null,
-            "params_example": "",
-            "return_example": ""
+          "class_id": "ExecuteTestTemporaryProcessing::SRC/execute_temporary_processing.py",
+          "class_name": "ExecuteTestTemporaryProcessing",
+          "class_detailed_design": {
+            "class_name": "ExecuteTestTemporaryProcessing",
+            "class_description": "ExecuteTestTemporaryProcessing",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "ExecuteTestTemporaryProcessing.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "テスト用一時処理を実行する。",
+                "description": "テスト用一時処理を実行する。\n\n1. [応答] テスト用一時処理の結果を固定文字列で返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        },
+        {
+          "class_id": "ExecuteDebugTemporaryProcessing::SRC/execute_temporary_processing.py",
+          "class_name": "ExecuteDebugTemporaryProcessing",
+          "class_detailed_design": {
+            "class_name": "ExecuteDebugTemporaryProcessing",
+            "class_description": "ExecuteDebugTemporaryProcessing",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "ExecuteDebugTemporaryProcessing.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "デバッグ用一時処理を実行する。",
+                "description": "デバッグ用一時処理を実行する。\n\n1. [応答] デバッグ用一時処理の結果を固定文字列で返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
           }
         }
       ]
     }
+  },
+  "method_design": {
+    "files": {}
   },
   "interface_design": {
     "endpoints": []
@@ -35,7 +77,7 @@
     "summaries": {},
     "folder_structure": [
       "SRC/",
-      "└── provide_temporary_test_values.py"
+      "└── execute_temporary_processing.py"
     ]
   }
 }
