@@ -1,4 +1,4 @@
-"""execute_temporary_processing: 設計書(設計IR)から作られたスタブ。メソッドの本体は実装されていません。"""
+"""テスト用およびデバッグ用の一時処理を提供します。"""
 from __future__ import annotations
 
 

@@ -1,21 +1,41 @@
-# /workplace/.storage/workspaces/01a26400-7801-7319-a9c0-e86c009ce6ea/tmph8ku7nai
+# 一時処理実行プロジェクト
 
-設計書(設計IR)から生成されたプロジェクトです。
+設計書（設計IR）から生成された Python プロジェクトです。外部サービスや HTTP インターフェースはありません。
 
-## セットアップとテスト
+## セットアップ
 
 ```bash
-./setup.sh        # 依存関係をインストールしてテストを実行
-SETUP_ONLY=1 ./setup.sh   # インストールのみ
+# 依存関係をインストールし、テストを実行
+bash setup.sh
+
+# 依存関係のインストールだけを実行
+SETUP_ONLY=1 bash setup.sh
 ```
 
-Windowsでは `./setup.ps1`(インストールのみは `-SetupOnly`)を使います。
+Windows では `setup.ps1` を使用できます。インストールだけを行う場合は `./setup.ps1 -SetupOnly` を指定してください。
 
-## 環境
+## 起動
 
-- 言語: python
-- テスト: `pytest`
+```bash
+bash start.sh
+```
+
+起動スクリプトは、テスト用およびデバッグ用の一時処理を実行し、それぞれの結果を標準出力へ表示します。
+
+## テスト
+
+```bash
+python -m pytest -q
+```
+
+## 環境設定
+
+現在、環境変数は使用していません。
 
 ## 設計との対応
 
-ソースコード中の `design-id: <ID>` というコメントの `<ID>` は、設計IR(`.design/ir/`)の項目のIDです(クラス、メソッド、API、画面など)。対応表は `.design/generation/trace.json` にあります。
+ソースコード中の `design-id: <ID>` コメントの `<ID>` は、設計IRの項目IDです（クラス、メソッド、API、画面など）。
+
+## Not implemented
+
+未実装の項目はありません。`CLS-001.MTH-01` と `CLS-002.MTH-01` は固定文字列を返す実装済みの一時処理です。

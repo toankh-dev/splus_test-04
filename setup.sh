@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python -m pip install --quiet --upgrade pip
+python -m pip install --quiet -r requirements.txt
 python -m pip install --quiet -r requirements-dev.txt
 if [ "${SETUP_ONLY:-0}" = "1" ]; then
   echo "setup finished"

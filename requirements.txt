@@ -1,1 +1,1 @@
-# 実行時の依存関係。ユニットが新しいライブラリを使うときはここに追加します。
+# Runtime dependencies. Add libraries required by the application here.
