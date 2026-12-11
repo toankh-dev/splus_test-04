@@ -11,7 +11,7 @@ def GetTestingTemporaryResult() -> str:
 
     戻り値: str
     """
-    raise NotImplementedError("FNC-001")
+    return "Testing temporary result"
 
 
 # design-id: FNC-002
@@ -22,7 +22,7 @@ def GetDebuggingTemporaryResult() -> str:
 
     戻り値: str
     """
-    raise NotImplementedError("FNC-002")
+    return "Debugging temporary result"
 
 
 # design-id: FNC-003
@@ -33,4 +33,4 @@ def GetMockTestingTemporaryResult() -> str:
 
     戻り値: str
     """
-    raise NotImplementedError("FNC-003")
+    return "Mock testing temporary result"
