@@ -2,31 +2,101 @@
   "class_design": {
     "class_diagram": [
       "@startuml",
+      "package \"\" {",
+      "class \"TempModule\" as __TempModule {",
+      "  run()",
+      "}",
+      "class \"TempModule2\" as __TempModule2 {",
+      "  run()",
+      "}",
+      "class \"TempModule3\" as __TempModule3 {",
+      "  run()",
+      "}",
+      "}",
       "@enduml"
     ],
-    "files": {}
-  },
-  "method_design": {
     "files": {
-      "SRC/provide_temporary_test_values.py": [
+      "SRC/test_debug_support.py": [
         {
-          "method_id": "GetTestTemporaryString()::SRC/provide_temporary_test_values.py",
-          "method_name": "GetTestTemporaryString",
-          "method_detail": {
-            "description": "テスト用の一時文字列を返却する。\n\n1. [応答] テスト用の固定文字列を返却する。",
-            "access_modifier": null,
-            "other_modifiers": [],
-            "params": [],
-            "return_type": "str",
-            "returns": null,
-            "exceptions": {},
-            "api_path": null,
-            "params_example": "",
-            "return_example": ""
+          "class_id": "TempModule::SRC/test_debug_support.py",
+          "class_name": "TempModule",
+          "class_detailed_design": {
+            "class_name": "TempModule",
+            "class_description": "テスト確認用の固定文字列を提供する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "TempModule.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "「temp for testing」という固定文字列を返す。",
+                "description": "「temp for testing」という固定文字列を返す。\n\n1. [応答] テスト確認用の固定文字列を返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        },
+        {
+          "class_id": "TempModule2::SRC/test_debug_support.py",
+          "class_name": "TempModule2",
+          "class_detailed_design": {
+            "class_name": "TempModule2",
+            "class_description": "デバッグ確認用の固定文字列を提供する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "TempModule2.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "「temp for debugging」という固定文字列を返す。",
+                "description": "「temp for debugging」という固定文字列を返す。\n\n1. [応答] デバッグ確認用の固定文字列を返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        },
+        {
+          "class_id": "TempModule3::SRC/test_debug_support.py",
+          "class_name": "TempModule3",
+          "class_detailed_design": {
+            "class_name": "TempModule3",
+            "class_description": "モックテスト用の固定文字列を提供する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "TempModule3.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "「temp for mock test」という固定文字列を返す。",
+                "description": "「temp for mock test」という固定文字列を返す。\n\n1. [応答] モックテスト用の固定文字列を返す。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
           }
         }
       ]
     }
+  },
+  "method_design": {
+    "files": {}
   },
   "interface_design": {
     "endpoints": []
@@ -35,7 +105,7 @@
     "summaries": {},
     "folder_structure": [
       "SRC/",
-      "└── provide_temporary_test_values.py"
+      "└── test_debug_support.py"
     ]
   }
 }
