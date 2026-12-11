@@ -2,31 +2,101 @@
   "class_design": {
     "class_diagram": [
       "@startuml",
+      "package \"\" {",
+      "class \"ExecuteTestTemporaryProcessing\" as __ExecuteTestTemporaryProcessing {",
+      "  run()",
+      "}",
+      "class \"ExecuteDebugTemporaryProcessing\" as __ExecuteDebugTemporaryProcessing {",
+      "  run()",
+      "}",
+      "class \"ExecuteMockTestTemporaryProcessing\" as __ExecuteMockTestTemporaryProcessing {",
+      "  run()",
+      "}",
+      "}",
       "@enduml"
     ],
-    "files": {}
-  },
-  "method_design": {
     "files": {
-      "SRC/provide_temporary_test_values.py": [
+      "SRC/execute_temporary_processing.py": [
         {
-          "method_id": "GetTestTemporaryString()::SRC/provide_temporary_test_values.py",
-          "method_name": "GetTestTemporaryString",
-          "method_detail": {
-            "description": "テスト用の一時文字列を返却する。\n\n1. [応答] テスト用の固定文字列を返却する。",
-            "access_modifier": null,
-            "other_modifiers": [],
-            "params": [],
-            "return_type": "str",
-            "returns": null,
-            "exceptions": {},
-            "api_path": null,
-            "params_example": "",
-            "return_example": ""
+          "class_id": "ExecuteTestTemporaryProcessing::SRC/execute_temporary_processing.py",
+          "class_name": "ExecuteTestTemporaryProcessing",
+          "class_detailed_design": {
+            "class_name": "ExecuteTestTemporaryProcessing",
+            "class_description": "テスト用の一時処理を実行する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "ExecuteTestTemporaryProcessing.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "テスト用の一時処理を実行し、「temp for testing」という結果を返す。",
+                "description": "テスト用の一時処理を実行し、「temp for testing」という結果を返す。\n\n1. [処理] テスト用の一時処理を実行する。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        },
+        {
+          "class_id": "ExecuteDebugTemporaryProcessing::SRC/execute_temporary_processing.py",
+          "class_name": "ExecuteDebugTemporaryProcessing",
+          "class_detailed_design": {
+            "class_name": "ExecuteDebugTemporaryProcessing",
+            "class_description": "デバッグ用の一時処理を実行する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "ExecuteDebugTemporaryProcessing.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "デバッグ用の一時処理を実行し、「temp for debugging」という結果を返す。",
+                "description": "デバッグ用の一時処理を実行し、「temp for debugging」という結果を返す。\n\n1. [処理] デバッグ用の一時処理を実行する。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
+          }
+        },
+        {
+          "class_id": "ExecuteMockTestTemporaryProcessing::SRC/execute_temporary_processing.py",
+          "class_name": "ExecuteMockTestTemporaryProcessing",
+          "class_detailed_design": {
+            "class_name": "ExecuteMockTestTemporaryProcessing",
+            "class_description": "モックテスト用の一時処理を実行する。",
+            "field_details": [],
+            "method_details": [
+              {
+                "id": "ExecuteMockTestTemporaryProcessing.run",
+                "name": "run()",
+                "access_modifier": null,
+                "other_modifiers": [],
+                "params": [],
+                "returns": null,
+                "return_type": "str",
+                "overview": "モックテスト用の一時処理を実行し、「temp for mock test」という結果を返す。",
+                "description": "モックテスト用の一時処理を実行し、「temp for mock test」という結果を返す。\n\n1. [処理] モックテスト用の一時処理を実行する。",
+                "exceptions": {},
+                "dependencies": [],
+                "api_path": null
+              }
+            ]
           }
         }
       ]
     }
+  },
+  "method_design": {
+    "files": {}
   },
   "interface_design": {
     "endpoints": []
@@ -35,7 +105,7 @@
     "summaries": {},
     "folder_structure": [
       "SRC/",
-      "└── provide_temporary_test_values.py"
+      "└── execute_temporary_processing.py"
     ]
   }
 }
