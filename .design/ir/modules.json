@@ -1,0 +1,97 @@
+{
+ "classes": [
+  {
+   "id": "CLS-001",
+   "source_refs": [
+    "detailed:class_design/SRC/test_debug_support.py::TempModule"
+   ],
+   "name": "TempModule",
+   "file": "SRC/test_debug_support.py",
+   "description": "テスト確認用の固定文字列を提供する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-001.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/test_debug_support.py::TempModule.TempModule.run"
+     ],
+     "name": "TempModule.run",
+     "qualified_name": "TempModule.TempModule.run",
+     "params": [],
+     "return_type": "str",
+     "description": "「temp for testing」という固定文字列を返す。\n\n1. [応答] テスト確認用の固定文字列を返す。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::TempModule"
+  },
+  {
+   "id": "CLS-002",
+   "source_refs": [
+    "detailed:class_design/SRC/test_debug_support.py::TempModule2"
+   ],
+   "name": "TempModule2",
+   "file": "SRC/test_debug_support.py",
+   "description": "デバッグ確認用の固定文字列を提供する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-002.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/test_debug_support.py::TempModule2.TempModule2.run"
+     ],
+     "name": "TempModule2.run",
+     "qualified_name": "TempModule2.TempModule2.run",
+     "params": [],
+     "return_type": "str",
+     "description": "「temp for debugging」という固定文字列を返す。\n\n1. [応答] デバッグ確認用の固定文字列を返す。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::TempModule2"
+  },
+  {
+   "id": "CLS-003",
+   "source_refs": [
+    "detailed:class_design/SRC/test_debug_support.py::TempModule3"
+   ],
+   "name": "TempModule3",
+   "file": "SRC/test_debug_support.py",
+   "description": "モックテスト用の固定文字列を提供する。",
+   "fields": [],
+   "methods": [
+    {
+     "id": "CLS-003.MTH-01",
+     "source_refs": [
+      "detailed:class_design/SRC/test_debug_support.py::TempModule3.TempModule3.run"
+     ],
+     "name": "TempModule3.run",
+     "qualified_name": "TempModule3.TempModule3.run",
+     "params": [],
+     "return_type": "str",
+     "description": "「temp for mock test」という固定文字列を返す。\n\n1. [応答] モックテスト用の固定文字列を返す。",
+     "exceptions": {},
+     "api_path": null,
+     "access": null,
+     "modifiers": [],
+     "node_id": null
+    }
+   ],
+   "layer": null,
+   "node_id": "class::TempModule3"
+  }
+ ],
+ "functions": [],
+ "edges": [],
+ "unresolved": false
+}

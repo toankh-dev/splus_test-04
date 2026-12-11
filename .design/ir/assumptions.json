@@ -1,0 +1,13 @@
+[
+ {
+  "id": "ASM-001",
+  "source_refs": [
+   "lint:LNT-001"
+  ],
+  "kind": "ambiguity",
+  "item_id": "CLS-001.MTH-01",
+  "text": "Las tres funciones `run()` solo especifican que devuelven un `str`; no se define qué operación realizan, qué contenido debe tener la cadena ni qué errores o efectos secundarios pueden producir. Un programador no puede implementar correctamente su comportamiento sin una decisión del diseñador. Assumed: Documentar para cada función el propósito, el formato y significado del valor devuelto, los efectos secundarios y los errores esperados; si sus comportamientos son distintos, describirlos explícitamente.",
+  "severity": "high",
+  "flagged_item_ids": []
+ }
+]
