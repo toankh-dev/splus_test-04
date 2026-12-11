@@ -1,0 +1,38 @@
+{
+ "items": {
+  "FNC-001": {
+   "commit": null,
+   "files": [
+    "SRC/support_test_debugging.py"
+   ],
+   "state": "stub",
+   "symbol": "GetTestingTemporaryResult",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "FNC-002": {
+   "commit": null,
+   "files": [
+    "SRC/support_test_debugging.py"
+   ],
+   "state": "stub",
+   "symbol": "GetDebuggingTemporaryResult",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "FNC-003": {
+   "commit": null,
+   "files": [
+    "SRC/support_test_debugging.py"
+   ],
+   "state": "stub",
+   "symbol": "GetMockTestingTemporaryResult",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  }
+ },
+ "version": 1
+}
