@@ -1,0 +1,140 @@
+{
+  "summary": {
+    "ids": 3,
+    "verified": 0,
+    "implemented": 3,
+    "stub": 0,
+    "not_started": 0,
+    "verified_share": 0.0,
+    "implemented_not_executed_share": 1.0,
+    "flows": 0,
+    "flows_verified": 0,
+    "drift_applicable": true,
+    "drift_total": 0,
+    "drift_high": 0,
+    "open_assumptions": 0,
+    "failed_units": 0,
+    "units_with_unmet_criteria": 2,
+    "ambiguous_item_share": null,
+    "ambiguous_screen_share": null,
+    "ui_samples_kept": 0,
+    "best_of_n_units": 0,
+    "best_of_n_recovered": 0,
+    "best_of_n_extra_runs": 0,
+    "best_of_n_extra_seconds": 0
+  },
+  "coverage": {
+    "classes": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    },
+    "methods": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    },
+    "functions": {
+      "total": 3,
+      "verified": 0,
+      "implemented": 3,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": 0.0
+    },
+    "endpoints": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    },
+    "screens": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    },
+    "screen_items": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    },
+    "screen_events": {
+      "total": 0,
+      "verified": 0,
+      "implemented": 0,
+      "stub": 0,
+      "not_started": 0,
+      "executed_share": null
+    }
+  },
+  "flows": [],
+  "drift": {
+    "applicable": true,
+    "items": [],
+    "total": 0,
+    "by_kind": {}
+  },
+  "open_items": {
+    "assumptions": [],
+    "assumption_total": 0,
+    "open_critiques": {},
+    "unmet_criteria": {
+      "unit_01": [
+        "The tests that were written from the design pass."
+      ],
+      "final": [
+        "The project installs with `SETUP_ONLY=1 bash setup.sh`."
+      ]
+    },
+    "failed_units": [],
+    "blocked_checks": 6,
+    "failed_checks": 0,
+    "ambiguity": {
+      "measured": false,
+      "reason": "no screen of the IR was derived by a model (build the IR with the model: debug_tools/compile_design_ir.py --model)",
+      "screens": 0
+    },
+    "best_of_n": [],
+    "assembly": {
+      "status": "done",
+      "error": null,
+      "problems": [],
+      "files_added": [
+        "start.sh"
+      ],
+      "files_removed": [],
+      "stubs_implemented": [],
+      "stubs_open": [],
+      "leftover_candidates": [],
+      "verification": {
+        "ran": false,
+        "reason": "no sandbox"
+      }
+    },
+    "kept_samples": []
+  },
+  "lists": {
+    "verified": [],
+    "implemented": [
+      "FNC-001",
+      "FNC-002",
+      "FNC-003"
+    ],
+    "stub": [],
+    "not_started": []
+  }
+}
