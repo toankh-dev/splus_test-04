@@ -1,36 +1,42 @@
 {
  "items": {
   "FNC-001": {
-   "commit": null,
+   "commit": "bd4416e76b643abd4d358a2059165699ca67c075",
    "files": [
     "SRC/support_test_debugging.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "GetTestingTemporaryResult",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_support_test_debugging.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "FNC-002": {
-   "commit": null,
+   "commit": "bd4416e76b643abd4d358a2059165699ca67c075",
    "files": [
     "SRC/support_test_debugging.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "GetDebuggingTemporaryResult",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_support_test_debugging.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "FNC-003": {
-   "commit": null,
+   "commit": "bd4416e76b643abd4d358a2059165699ca67c075",
    "files": [
     "SRC/support_test_debugging.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "GetMockTestingTemporaryResult",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_support_test_debugging.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   }
  },
