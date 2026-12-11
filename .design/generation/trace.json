@@ -1,47 +1,55 @@
 {
  "items": {
   "CLS-001": {
-   "commit": null,
+   "commit": "6fa0cfd07accc364ca7405fdc9c688011a56b2db",
    "files": [
     "SRC/execute_temporary_processing.py"
    ],
-   "state": "anchored",
+   "state": "implemented",
    "symbol": "ExecuteTestTemporaryProcessing",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_execute_temporary_processing.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-001.MTH-01": {
-   "commit": null,
+   "commit": "6fa0cfd07accc364ca7405fdc9c688011a56b2db",
    "files": [
     "SRC/execute_temporary_processing.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "ExecuteTestTemporaryProcessing.ExecuteTestTemporaryProcessing.run",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_execute_temporary_processing.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-002": {
-   "commit": null,
+   "commit": "6fa0cfd07accc364ca7405fdc9c688011a56b2db",
    "files": [
     "SRC/execute_temporary_processing.py"
    ],
-   "state": "anchored",
+   "state": "implemented",
    "symbol": "ExecuteDebugTemporaryProcessing",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_execute_temporary_processing.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   },
   "CLS-002.MTH-01": {
-   "commit": null,
+   "commit": "6fa0cfd07accc364ca7405fdc9c688011a56b2db",
    "files": [
     "SRC/execute_temporary_processing.py"
    ],
-   "state": "stub",
+   "state": "implemented",
    "symbol": "ExecuteDebugTemporaryProcessing.ExecuteDebugTemporaryProcessing.run",
-   "tests": [],
-   "unit": null,
+   "tests": [
+    "tests/test_execute_temporary_processing.py"
+   ],
+   "unit": "unit_01",
    "verified": false
   }
  },
