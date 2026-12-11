@@ -8,14 +8,14 @@ class TempModule:
     """テスト確認用の固定文字列を提供する。"""
 
     # design-id: CLS-001.MTH-01
-    def TempModule_run(self) -> str:
+    def run(self) -> str:
         """「temp for testing」という固定文字列を返す。
 
 1. [応答] テスト確認用の固定文字列を返す。
 
         戻り値: str
         """
-        raise NotImplementedError("CLS-001.MTH-01")
+        return "temp for testing"
 
 
 
@@ -24,14 +24,14 @@ class TempModule2:
     """デバッグ確認用の固定文字列を提供する。"""
 
     # design-id: CLS-002.MTH-01
-    def TempModule2_run(self) -> str:
+    def run(self) -> str:
         """「temp for debugging」という固定文字列を返す。
 
 1. [応答] デバッグ確認用の固定文字列を返す。
 
         戻り値: str
         """
-        raise NotImplementedError("CLS-002.MTH-01")
+        return "temp for debugging"
 
 
 
@@ -40,11 +40,11 @@ class TempModule3:
     """モックテスト用の固定文字列を提供する。"""
 
     # design-id: CLS-003.MTH-01
-    def TempModule3_run(self) -> str:
+    def run(self) -> str:
         """「temp for mock test」という固定文字列を返す。
 
 1. [応答] モックテスト用の固定文字列を返す。
 
         戻り値: str
         """
-        raise NotImplementedError("CLS-003.MTH-01")
+        return "temp for mock test"
