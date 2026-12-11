@@ -7,7 +7,10 @@
 ```bash
 ./setup.sh        # 依存関係をインストールしてテストを実行
 SETUP_ONLY=1 ./setup.sh   # インストールのみ
+bash start.sh     # 公開モジュールを読み込む起動確認
 ```
+
+このプロジェクトには外部サービスやHTTPインターフェースはありません。`start.sh` は公開クラスを読み込み、各クラスの固定応答を表示して起動可能性を確認します。ファイルモードは環境によって保持されないため、起動時は必ず `bash start.sh` と実行してください。`./start.sh` の直接実行はサポート対象外です。
 
 Windowsでは `./setup.ps1`(インストールのみは `-SetupOnly`)を使います。
 
@@ -19,3 +22,7 @@ Windowsでは `./setup.ps1`(インストールのみは `-SetupOnly`)を使い�
 ## 設計との対応
 
 ソースコード中の `design-id: <ID>` というコメントの `<ID>` は、設計IR(`.design/ir/`)の項目のIDです(クラス、メソッド、API、画面など)。対応表は `.design/generation/trace.json` にあります。
+
+## 未解決の設計仮定
+
+- **ASM-001 (高):** `run()` の戻り値型だけが設計され、操作、文字列の内容、エラー、または副作用が定義されていません。現実装では、各クラスのdocstringおよび固定文字列を契約として扱います。`TempModule` は `temp for testing`、`TempModule2` は `temp for debugging`、`TempModule3` は `temp for mock test` を返し、副作用や想定エラーはありません。将来の設計更新でこの契約を明示的に確定してください。
