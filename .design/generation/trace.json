@@ -1,0 +1,71 @@
+{
+ "items": {
+  "CLS-001": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "anchored",
+   "symbol": "TempModule",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "CLS-001.MTH-01": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "stub",
+   "symbol": "TempModule.TempModule.run",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "CLS-002": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "anchored",
+   "symbol": "TempModule2",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "CLS-002.MTH-01": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "stub",
+   "symbol": "TempModule2.TempModule2.run",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "CLS-003": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "anchored",
+   "symbol": "TempModule3",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  },
+  "CLS-003.MTH-01": {
+   "commit": null,
+   "files": [
+    "SRC/test_debug_support.py"
+   ],
+   "state": "stub",
+   "symbol": "TempModule3.TempModule3.run",
+   "tests": [],
+   "unit": null,
+   "verified": false
+  }
+ },
+ "version": 1
+}
