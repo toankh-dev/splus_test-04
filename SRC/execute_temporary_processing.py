@@ -8,14 +8,12 @@ class ExecuteTestTemporaryProcessing:
     """ExecuteTestTemporaryProcessing"""
 
     # design-id: CLS-001.MTH-01
-    def ExecuteTestTemporaryProcessing_run(self) -> str:
-        """テスト用一時処理を実行する。
+    def run(self) -> str:
+        """テスト用一時処理を実行し、固定文字列を返す。
 
-1. [応答] テスト用一時処理の結果を固定文字列で返す。
-
-        戻り値: str
+        戻り値: テスト用一時処理の結果
         """
-        raise NotImplementedError("CLS-001.MTH-01")
+        return "test temporary processing result"
 
 
 
@@ -24,11 +22,9 @@ class ExecuteDebugTemporaryProcessing:
     """ExecuteDebugTemporaryProcessing"""
 
     # design-id: CLS-002.MTH-01
-    def ExecuteDebugTemporaryProcessing_run(self) -> str:
-        """デバッグ用一時処理を実行する。
+    def run(self) -> str:
+        """デバッグ用一時処理を実行し、固定文字列を返す。
 
-1. [応答] デバッグ用一時処理の結果を固定文字列で返す。
-
-        戻り値: str
+        戻り値: デバッグ用一時処理の結果
         """
-        raise NotImplementedError("CLS-002.MTH-01")
+        return "debug temporary processing result"
